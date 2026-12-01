@@ -176,14 +176,14 @@ a.show:hover,a.show:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 1p
 .sh .vid iframe,.sh .yt,.sh .yt img{position:absolute;inset:0;width:100%;height:100%;border:0}
 .sh .yt img{object-fit:cover;transition:transform .3s}
 .sh .yt:hover img{transform:scale(1.03)}
-.sh .new{position:absolute;left:10px;top:10px;z-index:1;font:700 10px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;background:var(--pink);color:#fff;padding:7px 9px;border-radius:4px;box-shadow:0 0 10px rgba(255,46,136,.6)}
+.sh .lbl{margin:auto 22px 10px;padding-top:20px;display:flex;align-items:center;gap:9px;font:700 10.5px/1 var(--disp);letter-spacing:.18em;text-transform:uppercase;color:#fff}.sh .lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink),0 0 16px rgba(255,46,136,.6)}
 .sh .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:rgba(10,10,10,.78);transition:background .2s}
 .sh .play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
 .sh .yt:hover .play,.sh .yt:focus-visible .play{background:#f00}
-.sh .ep{padding:12px 22px 0;font:600 15px/1.35 var(--body);color:#fff}
-.sh .go{display:block;padding:14px 22px 22px;font:400 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.sh .ep{padding:12px 22px 22px;font:600 15px/1.35 var(--body);color:#fff;min-height:calc(2.7em + 34px)}
+.sh a.cap{transition:filter .2s}.sh a.cap:hover{filter:brightness(1.06)}.sh .ep[hidden]{display:block;visibility:hidden}
 @media(max-width:900px){.shows{grid-template-columns:1fr}}
-@media(max-width:480px){.sh .ppl{gap:8px;padding:20px 14px 4px}.sh .ppl img{width:62px;height:62px}.sh .ppl i{font-size:11.5px}.sh .info,.sh .ep,.sh .go{padding-left:16px;padding-right:16px}.sh .vid{margin:0 16px}}
+@media(max-width:480px){.sh .ppl{gap:8px;padding:20px 14px 4px}.sh .ppl img{width:62px;height:62px}.sh .ppl i{font-size:11.5px}.sh .info,.sh .ep,.sh .go{padding-left:16px;padding-right:16px}.sh .lbl{margin-left:16px;margin-right:16px}.sh .vid{margin:0 16px}}
 /* scrolling grid layer */
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0}
 .hero,section,.rule,.closer,footer{position:relative;z-index:1}
@@ -346,52 +346,46 @@ footer small{display:block;width:100%;font:400 12px/1 var(--mono);letter-spacing
     <h2>Shows built for the fan who knows the game.</h2>
     <div class="shows">
       <article class="sh" data-feed="if" style="--c:#0A2A55;--t:#DDE5EF;--a:#FF4D4D">
-        <div class="cap"><img src="assets/logos/if.webp" alt="Inside Football"></div>
-        <div class="ppl"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div><div class="p"><img src="assets/img/head-carter.webp" alt="" loading="lazy"><div><b>Cris Carter</b><i>Hall of Famer</i></div></div><div class="p"><img src="assets/img/head-lewis.webp" alt="" loading="lazy"><div><b>Marvin Lewis</b><i>16 seasons as a head coach</i></div></div><div class="p"><img src="assets/img/head-keim.webp" alt="" loading="lazy"><div><b>Steve Keim</b><i>Former Cardinals GM</i></div></div></div>
-        <div class="info"><span class="role">NFL · Weekly roundtable</span><p>A Hall of Famer, a 16-year head coach and a Super Bowl-era GM who still have the league on speed dial.</p></div>
-        <div class="vid"><a class="yt" href="https://www.youtube.com/@InsideFBShow" target="_blank" rel="noopener" aria-label="Play the latest Inside Football episode"><img src="assets/img/thumb-if.webp" alt="" loading="lazy"><span class="new">Latest episode</span><span class="play" aria-hidden="true"></span></a></div>
+        <a class="cap" href="https://www.youtube.com/@InsideFBShow" target="_blank" rel="noopener" aria-label="Inside Football on YouTube"><img src="assets/logos/if.webp" alt="Inside Football"></a>
+        <div class="ppl"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div><div class="p"><img src="assets/img/head-carter.webp" alt="" loading="lazy"><div><b>Cris Carter</b><i>Hall of Fame WR</i></div></div><div class="p"><img src="assets/img/head-lewis.webp" alt="" loading="lazy"><div><b>Marvin Lewis</b><i>Bengals HC and SB-winning DC with the Ravens</i></div></div><div class="p"><img src="assets/img/head-keim.webp" alt="" loading="lazy"><div><b>Steve Keim</b><i>Former Cardinals GM</i></div></div></div>
+        <p class="lbl">Latest episode</p>
+        <div class="vid"><a class="yt" href="https://www.youtube.com/@InsideFBShow" target="_blank" rel="noopener" aria-label="Play the latest Inside Football episode"><img src="assets/img/thumb-if.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
         <p class="ep" hidden></p>
-        <a class="go" href="https://www.youtube.com/@InsideFBShow" target="_blank" rel="noopener">More on YouTube &rarr;</a>
       </article>
       <article class="sh" data-feed="og" style="--c:#3A2621;--t:#ECE0C9;--a:#F08A4B">
-        <div class="cap"><img src="assets/logos/og.webp" alt="The OG Football Show"></div>
-        <div class="ppl"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div><div class="p"><img src="assets/img/head-schlereth.webp" alt="" loading="lazy"><div><b>Mark Schlereth</b><i>3x Super Bowl champion</i></div></div><div class="p"><img src="assets/img/head-hoge.webp" alt="" loading="lazy"><div><b>Merril Hoge</b><i>Original NFL Live seat</i></div></div><div class="p"><img src="assets/img/head-woody.webp" alt="" loading="lazy"><div><b>Damien Woody</b><i>2x Super Bowl champion</i></div></div></div>
-        <div class="info"><span class="role">NFL · Every Monday</span><p>The ESPN NFL voices fans grew up with, back together. Launched as an exclusive with Front Office Sports.</p></div>
-        <div class="vid"><a class="yt" href="https://www.youtube.com/@TheOGFootballShow" target="_blank" rel="noopener" aria-label="Play the latest The OG Football Show episode"><img src="assets/img/thumb-og.webp" alt="" loading="lazy"><span class="new">Latest episode</span><span class="play" aria-hidden="true"></span></a></div>
+        <a class="cap" href="https://www.youtube.com/@TheOGFootballShow" target="_blank" rel="noopener" aria-label="The OG Football Show on YouTube"><img src="assets/logos/og.webp" alt="The OG Football Show"></a>
+        <div class="ppl"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div><div class="p"><img src="assets/img/head-schlereth.webp" alt="" loading="lazy"><div><b>Mark Schlereth</b><i>3x SB champion with Washington and the Broncos</i></div></div><div class="p"><img src="assets/img/head-hoge.webp" alt="" loading="lazy"><div><b>Merril Hoge</b><i>Pittsburgh Steeler</i></div></div><div class="p"><img src="assets/img/head-woody.webp" alt="" loading="lazy"><div><b>Damien Woody</b><i>2x SB champion with the Patriots</i></div></div></div>
+        <p class="lbl">Latest episode</p>
+        <div class="vid"><a class="yt" href="https://www.youtube.com/@TheOGFootballShow" target="_blank" rel="noopener" aria-label="Play the latest The OG Football Show episode"><img src="assets/img/thumb-og.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
         <p class="ep" hidden></p>
-        <a class="go" href="https://www.youtube.com/@TheOGFootballShow" target="_blank" rel="noopener">More on YouTube &rarr;</a>
       </article>
       <article class="sh" data-feed="tws" style="--c:#0E4C5D;--t:#DFF0F2;--a:#F0A08E">
-        <div class="cap"><img src="assets/logos/tws.webp" alt="The Trey Wingo Show"></div>
+        <a class="cap" href="https://www.youtube.com/@thewingonetwork" target="_blank" rel="noopener" aria-label="The Trey Wingo Show on YouTube"><img src="assets/logos/tws.webp" alt="The Trey Wingo Show"></a>
         <div class="ppl solo"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Two decades anchoring at ESPN</i></div></div></div>
-        <div class="info"><span class="role">Interviews · Long-form</span><p>The biggest names in sports, in long-form conversation.</p></div>
-        <div class="vid"><a class="yt" href="https://www.youtube.com/@thewingonetwork" target="_blank" rel="noopener" aria-label="Play the latest The Trey Wingo Show episode"><img src="assets/img/thumb-tws.webp" alt="" loading="lazy"><span class="new">Latest episode</span><span class="play" aria-hidden="true"></span></a></div>
+        <p class="lbl">Latest episode</p>
+        <div class="vid"><a class="yt" href="https://www.youtube.com/@thewingonetwork" target="_blank" rel="noopener" aria-label="Play the latest The Trey Wingo Show episode"><img src="assets/img/thumb-tws.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
         <p class="ep" hidden></p>
-        <a class="go" href="https://www.youtube.com/@thewingonetwork" target="_blank" rel="noopener">More on YouTube &rarr;</a>
       </article>
       <article class="sh" data-feed="golf" style="--c:#243F4C;--t:#E6EDF0;--a:#D9B86C">
-        <div class="cap"><img src="assets/logos/golf.webp" alt="Trey Wingo Golf"></div>
+        <a class="cap" href="https://www.youtube.com/@TreyWingoGolf" target="_blank" rel="noopener" aria-label="Trey Wingo Golf on YouTube"><img src="assets/logos/golf.webp" alt="Trey Wingo Golf"></a>
         <div class="ppl"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div><div class="p"><img src="assets/img/head-ray.webp" alt="" loading="lazy"><div><b>Justin Ray</b><i>2027 U.S. Ryder Cup analytics</i></div></div></div>
-        <div class="info"><span class="role">Golf · Weekly</span><p>Data-driven golf, on site at the majors and the Ryder Cup in 2027.</p></div>
-        <div class="vid"><a class="yt" href="https://www.youtube.com/@TreyWingoGolf" target="_blank" rel="noopener" aria-label="Play the latest Trey Wingo Golf episode"><img src="assets/img/thumb-golf.webp" alt="" loading="lazy"><span class="new">Latest episode</span><span class="play" aria-hidden="true"></span></a></div>
+        <p class="lbl">Latest episode</p>
+        <div class="vid"><a class="yt" href="https://www.youtube.com/@TreyWingoGolf" target="_blank" rel="noopener" aria-label="Play the latest Trey Wingo Golf episode"><img src="assets/img/thumb-golf.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
         <p class="ep" hidden></p>
-        <a class="go" href="https://www.youtube.com/@TreyWingoGolf" target="_blank" rel="noopener">More on YouTube &rarr;</a>
       </article>
       <article class="sh" data-feed="ipwt" style="--c:#1E3A2B;--t:#E3EDE6;--a:#9FD3AE">
-        <div class="cap"><img src="assets/logos/ipwt.webp" alt="In Play with Trey"></div>
+        <a class="cap" href="https://www.youtube.com/playlist?list=PLbMWADTq4QL4" target="_blank" rel="noopener" aria-label="In Play with Trey on YouTube"><img src="assets/logos/ipwt.webp" alt="In Play with Trey"></a>
         <div class="ppl solo"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div></div>
-        <div class="info"><span class="role">Golf · Premium series</span><p>High-end on-course storytelling built for category-exclusive brands.</p></div>
-        <div class="vid"><a class="yt" href="https://www.youtube.com/playlist?list=PLbMWADTq4QL4" target="_blank" rel="noopener" aria-label="Play the latest In Play with Trey episode"><img src="assets/img/thumb-ipwt.webp" alt="" loading="lazy"><span class="new">Latest episode</span><span class="play" aria-hidden="true"></span></a></div>
+        <p class="lbl">Latest episode</p>
+        <div class="vid"><a class="yt" href="https://www.youtube.com/playlist?list=PLbMWADTq4QL4" target="_blank" rel="noopener" aria-label="Play the latest In Play with Trey episode"><img src="assets/img/thumb-ipwt.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
         <p class="ep" hidden></p>
-        <a class="go" href="https://www.youtube.com/playlist?list=PLbMWADTq4QL4" target="_blank" rel="noopener">More on YouTube &rarr;</a>
       </article>
       <article class="sh" data-feed="sfh" style="--c:#161616;--t:#F6E4E4;--a:#FF5A5C">
-        <div class="cap"><img src="assets/logos/sfh.webp" alt="Straight Facts, Homie!"></div>
+        <a class="cap" href="https://www.youtube.com/playlist?list=PLihC6TAafKWcDbvIlAMc87HibcOlDYf8c" target="_blank" rel="noopener" aria-label="Straight Facts, Homie! on YouTube"><img src="assets/logos/sfh.webp" alt="Straight Facts, Homie!"></a>
         <div class="ppl solo"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div></div>
-        <div class="info"><span class="role">Editorial · Franchise IP</span><p>The editorial voice of the network: straight facts, no spin.</p></div>
-        <div class="vid"><a class="yt" href="https://www.youtube.com/playlist?list=PLihC6TAafKWcDbvIlAMc87HibcOlDYf8c" target="_blank" rel="noopener" aria-label="Play the latest Straight Facts, Homie! episode"><img src="assets/img/thumb-sfh.webp" alt="" loading="lazy"><span class="new">Latest episode</span><span class="play" aria-hidden="true"></span></a></div>
+        <p class="lbl">Latest episode</p>
+        <div class="vid"><a class="yt" href="https://www.youtube.com/playlist?list=PLihC6TAafKWcDbvIlAMc87HibcOlDYf8c" target="_blank" rel="noopener" aria-label="Play the latest Straight Facts, Homie! episode"><img src="assets/img/thumb-sfh.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
         <p class="ep" hidden></p>
-        <a class="go" href="https://www.youtube.com/playlist?list=PLihC6TAafKWcDbvIlAMc87HibcOlDYf8c" target="_blank" rel="noopener">More on YouTube &rarr;</a>
       </article>
     </div>
   </div>
