@@ -20,19 +20,17 @@ jobs:
       url: ${{ steps.d1.outputs.page_url || steps.d2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack site
+      - name: Prepare site
         run: |
-          mkdir site
-          unzip -q "$(ls *.zip | head -1)" -d site
-          ls -la site
-      - name: Contact email
-        run: sed -i 's/info@thedigitalvitamin\.com/info@gridironinnovations.com/g' site/*.html && grep -c 'info@gridironinnovations.com' site/index.html
+          mkdir _site
+          if [ -d site ]; then cp -r site/. _site/; else unzip -q "$(ls *.zip | head -1)" -d _site; fi
+          ls -la _site
       - name: Latest episodes
-        run: python3 .github/latest.py site/latest.json || echo '{}' > site/latest.json
+        run: python3 .github/latest.py _site/latest.json || echo '{}' > _site/latest.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - id: d1
         uses: actions/deploy-pages@v4
         continue-on-error: true
