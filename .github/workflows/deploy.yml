@@ -27,6 +27,11 @@ jobs:
           ls -la _site
       - name: Latest episodes
         run: python3 .github/latest.py _site/latest.json || echo '{}' > _site/latest.json
+      - name: Email signature images
+        continue-on-error: true
+        run: |
+          pip install --quiet pillow
+          python3 .github/email/make.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
