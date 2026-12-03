@@ -64,6 +64,47 @@ with tempfile.TemporaryDirectory() as d:
         f.write_text(svg)
         shot("<img src='%s' style='width:120px;height:120px;display:block'>" % f.as_uri(), name + '.png', 400, 300)
 
+# animated banner and G tile (GIF), plus a still banner for clients without motion
+import numpy as np
+
+
+def gif(kind, n, dt, scale, name):
+    W, H = (480, 160) if kind == 'banner' else (96, 96)
+    with tempfile.TemporaryDirectory() as d:
+        o = Path(d) / 'o.png'
+        url = (Path(__file__).resolve().parent.joinpath('anim.html').as_uri() + '?k=%s&n=%d&dt=%s&s=%s&logo=%s&g=%s' % (
+            kind, n, dt, scale, (S / 'assets' / 'img' / 'logo-line.svg').as_uri(), (OUT / 'g-mark.png').as_uri()))
+        subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
+                        '--force-device-scale-factor=1', '--virtual-time-budget=8000',
+                        '--window-size=%d,%d' % (W * scale, H * scale * n), '--screenshot=' + str(o), url],
+                       check=True, capture_output=True)
+        sheet = Image.open(o).convert('RGB')
+    fw, fh = int(W * scale), int(H * scale)
+    frames = [sheet.crop((0, i * fh, fw, (i + 1) * fh)) for i in range(n)]
+    if kind == 'banner':
+        frames[0].save(OUT / 'banner.png', optimize=True)
+    mont = Image.new('RGB', (fw, fh * 6))
+    for j, i in enumerate(range(0, n, n // 6)[:6]):
+        mont.paste(frames[i], (0, j * fh))
+    colors = 127
+    pal_img = mont.quantize(colors=colors, method=Image.Quantize.MEDIANCUT)
+    pal = pal_img.getpalette()[:colors * 3] + [0, 0, 0] * (256 - colors)
+    q = [np.array(f.quantize(palette=pal_img, dither=Image.Dither.NONE)) for f in frames]
+    out = []
+    for i, a in enumerate(q):
+        b = a.copy()
+        if i:
+            b[a == q[i - 1]] = colors
+        im = Image.fromarray(b.astype(np.uint8), 'P')
+        im.putpalette(pal)
+        out.append(im)
+    out[0].save(OUT / name, save_all=True, append_images=out[1:], duration=int(dt * 1000), loop=0,
+                transparency=colors, disposal=1, optimize=False)
+
+
+gif('banner', 30, 0.08, 1.5, 'banner.gif')
+gif('g', 30, 0.08, 2, 'g-anim.gif')
+
 for p in sorted(OUT.iterdir()):
     im = Image.open(p)
     print(p.name, im.size, p.stat().st_size)
