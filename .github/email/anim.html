@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#050A18}canvas{display:block}</style></head>
+<body><script>
+(async () => {
+  const P = new URLSearchParams(location.search);
+  const KIND = P.get('k') || 'banner', N = +(P.get('n') || 40), DT = +(P.get('dt') || 0.07), S = +(P.get('s') || 2);
+  const L = N * DT;
+  const LOGO = P.get('logo'), GM = P.get('g');
+  const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const logo = await load(KIND === 'banner' ? LOGO : GM);
+  const W = KIND === 'banner' ? 480 : 96, H = KIND === 'banner' ? 160 : 96;
+  const hz = Math.round(H * (KIND === 'banner' ? .66 : .73)), Dd = H - hz, cx = W / 2;
+  const TAU = Math.PI * 2, eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  let seed = 7; const r = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const stars = [], NS = KIND === 'banner' ? 46 : 9;
+  for (let i = 0; i < NS; i++) stars.push({ x: r() * W, y: r() * (hz - (KIND === 'banner' ? 10 : 30)), sp: r() < .12, b: .5 + r() * .5, k: 1 + Math.floor(r() * 3), ph: r(), rad: .5 + r() * .55, cy: r() < .3 });
+  const dz = .55, rows = KIND === 'banner' ? 7 : 7, speed = rows * dz / L, sp = Math.min(1.15 * Dd, .22 * W);
+  const spark = (c, x, y, s) => { c.beginPath(); c.moveTo(x, y - s); c.quadraticCurveTo(x, y, x + s, y); c.quadraticCurveTo(x, y, x, y + s); c.quadraticCurveTo(x, y, x - s, y); c.quadraticCurveTo(x, y, x, y - s); c.fill(); };
+  const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const mets = KIND === 'banner' ? [{ t0: .25, d: .62, dir: 1, x: .1, y: .1 }, { t0: 1.6, d: .62, dir: -1, x: .92, y: .2 }] : [{ t0: .5, d: .5, dir: 1, x: .1, y: .14 }];
+  const runs = [{ t0: .1, d: .9, k: -2, col: '#19E3FF' }, { t0: 1.3, d: .9, k: 3, col: '#FFFFFF' }, { t0: 2.0, d: .8, k: 1, col: '#FFB3D6' }];
+  const sheen = { t0: .85, d: .8 };
+
+  function frame(c, t) {
+    c.save(); c.scale(S, S);
+    let g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, '#050A18'); g.addColorStop(1, '#1C0D36');
+    c.fillStyle = g; c.fillRect(0, 0, W, hz); c.fillStyle = '#050A18'; c.fillRect(0, hz, W, Dd);
+    if (KIND === 'banner') {
+      [[.12, '25,227,255', .5], [.88, '255,46,136', -.5]].forEach(([ox, col, a]) => {
+        const x0 = ox * W, Lb = 260, w = .09, rg = c.createRadialGradient(x0, hz, 0, x0, hz, Lb);
+        rg.addColorStop(0, 'rgba(' + col + ',.28)'); rg.addColorStop(.6, 'rgba(' + col + ',.06)'); rg.addColorStop(1, 'rgba(' + col + ',0)');
+        c.fillStyle = rg; c.beginPath(); c.moveTo(x0, hz); c.lineTo(x0 + Lb * Math.sin(a - w), hz - Lb * Math.cos(a - w)); c.lineTo(x0 + Lb * Math.sin(a + w), hz - Lb * Math.cos(a + w)); c.closePath(); c.fill();
+      });
+    }
+    const hg = c.createRadialGradient(cx, hz, 0, cx, hz, W * .55); hg.addColorStop(0, 'rgba(255,46,136,.32)'); hg.addColorStop(1, 'rgba(255,46,136,0)');
+    c.save(); c.translate(cx, hz); c.scale(1, KIND === 'banner' ? .2 : .35); c.translate(-cx, -hz); c.fillStyle = hg; c.fillRect(0, hz - W * .55, W, W * 1.1); c.restore();
+    for (const s of stars) {
+      const w = .5 + .5 * Math.sin(TAU * (s.k * t / L + s.ph)), a = s.b * (.15 + .85 * w * w);
+      c.globalAlpha = a; c.fillStyle = s.cy ? '#19E3FF' : '#FFFFFF';
+      if (s.sp) spark(c, s.x, s.y, (KIND === 'banner' ? 3.2 : 2.4) * (.6 + .6 * w * w)); else { c.beginPath(); c.arc(s.x, s.y, s.rad, 0, TAU); c.fill(); }
+    }
+    c.globalAlpha = 1; c.lineCap = 'round';
+    for (const m of mets) {
+      const u = (t - m.t0) / m.d; if (u < 0 || u > 1) continue;
+      const dist = (KIND === 'banner' ? 170 : 60) * eo(u), len = KIND === 'banner' ? 70 : 26;
+      const hx = m.x * W + m.dir * dist, hy = m.y * H + dist * .32, tx = hx - m.dir * len, ty = hy - len * .32;
+      const mg = c.createLinearGradient(tx, ty, hx, hy); mg.addColorStop(0, 'rgba(255,255,255,0)'); mg.addColorStop(1, '#fff');
+      c.strokeStyle = mg; c.globalAlpha = Math.sin(Math.PI * u) * .25; c.lineWidth = 4; c.beginPath(); c.moveTo(tx, ty); c.lineTo(hx, hy); c.stroke();
+      c.globalAlpha = Math.sin(Math.PI * u); c.lineWidth = 1.3; c.beginPath(); c.moveTo(tx, ty); c.lineTo(hx, hy); c.stroke();
+    }
+    c.globalAlpha = 1;
+    // grid on its own layer so it can fade at the edges
+    const gc = document.createElement('canvas'); gc.width = W * S; gc.height = H * S; const q = gc.getContext('2d'); q.scale(S, S); q.lineCap = 'round';
+    const K = Math.ceil(W / sp) + 3, sw = KIND === 'banner' ? 1.25 : 1;
+    const rgd = q.createLinearGradient(0, hz, 0, H); rgd.addColorStop(0, 'rgba(255,46,136,.15)'); rgd.addColorStop(1, 'rgba(255,46,136,1)');
+    for (const [lw, al] of [[sw * 3.5, .22], [sw, 1]]) {
+      q.globalAlpha = al; q.strokeStyle = rgd; q.lineWidth = lw; q.beginPath();
+      for (let k = -K; k <= K; k++) { q.moveTo(cx, hz); q.lineTo(cx + k * sp, H); }
+      q.stroke();
+      const ph = ((t * speed) % dz + dz) % dz;
+      q.strokeStyle = '#FF3D92';
+      for (let i = 0; i < 40; i++) {
+        const z = 1 + (i - 1) * dz + (dz - ph), f = 1 / z; if (f > 1.3) continue;
+        const v = cl((f - .035) / .09); if (v <= 0) break;
+        const y = hz + Dd * f; q.globalAlpha = al * v * (.35 + .65 * Math.min(1, f)); q.lineWidth = lw * (.4 + .6 * Math.min(1, f));
+        q.beginPath(); q.moveTo(0, y); q.lineTo(W, y); q.stroke();
+      }
+    }
+    q.globalAlpha = 1; q.globalCompositeOperation = 'destination-in';
+    const mk = q.createRadialGradient(cx, hz, 0, cx, hz, Math.max(.6 * W, 1.3 * Dd)); mk.addColorStop(0, '#000'); mk.addColorStop(.55, '#000'); mk.addColorStop(1, 'rgba(0,0,0,0)');
+    q.fillStyle = mk; q.fillRect(0, hz - 1, W, Dd + 1); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, hz - 1);
+    for (const rn of runs) {
+      const u = (t - rn.t0) / rn.d; if (u < 0 || u > 1) continue;
+      const z1 = 14 * Math.pow(1 - u, 1.6) + .85, z0 = z1 + 1.6, f1 = 1 / z1, f0 = 1 / z0, w = (KIND === 'banner' ? 2.4 : 1.8) * Math.min(1.2, f1 * 1.6), a = cl(u * 6) * cl((1 - u) * 8);
+      q.strokeStyle = rn.col;
+      [[w * 3.4, .25], [w, 1]].forEach(([lw, al]) => { q.globalAlpha = a * al; q.lineWidth = lw; q.beginPath(); q.moveTo(cx + rn.k * sp * f0, hz + Dd * f0); q.lineTo(cx + rn.k * sp * f1, hz + Dd * f1); q.stroke(); });
+    }
+    c.restore(); c.drawImage(gc, 0, 0); c.save(); c.scale(S, S);
+    // horizon line
+    c.fillStyle = '#FF2E88'; c.globalAlpha = .3; c.fillRect(0, hz - 3, W, 6); c.globalAlpha = .55; c.fillStyle = '#19E3FF'; c.fillRect(0, hz - 1.5, W, 3); c.globalAlpha = 1; c.fillRect(0, hz - .6, W, 1.2);
+    // logo with a sheen sweep
+    let lw, lh, lx, ly;
+    if (KIND === 'banner') { lw = W * .84; lh = lw * logo.height / logo.width; lx = (W - lw) / 2; ly = hz - lh - 12; }
+    else { lh = 52; lw = lh * logo.width / logo.height; lx = (W - lw) / 2 + 1; ly = 12; }
+    const oc = document.createElement('canvas'); oc.width = W * S; oc.height = H * S; const o = oc.getContext('2d'); o.scale(S, S);
+    o.drawImage(logo, lx, ly, lw, lh);
+    const u = (t - sheen.t0) / sheen.d;
+    if (u >= 0 && u <= 1) {
+      const sx = lx - lw * .35 + eio(u) * lw * 1.7, bw = lw * .18;
+      const sg = o.createLinearGradient(sx - bw, 0, sx + bw, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.75)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+      o.globalCompositeOperation = 'source-atop'; o.fillStyle = sg; o.save(); o.translate(sx, ly + lh / 2); o.transform(1, 0, -.35, 1, 0, 0); o.translate(-sx, -(ly + lh / 2)); o.fillRect(sx - bw, ly - 10, bw * 2, lh + 20); o.restore();
+    }
+    c.restore(); c.drawImage(oc, 0, 0);
+  }
+
+  for (let i = 0; i < N; i++) {
+    const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S; cv.style.width = W * S / (window.devicePixelRatio || 1) + 'px';
+    document.body.appendChild(cv); frame(cv.getContext('2d'), i * DT);
+  }
+  document.title = 'done';
+})();
+</script></body></html>
