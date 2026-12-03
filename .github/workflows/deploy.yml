@@ -30,7 +30,7 @@ jobs:
       - name: Email signature images
         continue-on-error: true
         run: |
-          pip install --quiet pillow
+          pip install --quiet pillow numpy
           python3 .github/email/make.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
