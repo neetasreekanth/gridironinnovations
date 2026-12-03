@@ -49,6 +49,21 @@ for name, c1, c2 in [('lockup-light', '#FFFFFF', '#19E3FF'), ('lockup-dark', '#0
          "<div style='font:700 12.6px/1 O7;letter-spacing:.47em;color:%s;margin-top:9px'>INNOVATIONS, INC.</div>" % (c1, c2), name + '.png')
 shot("<img src='%s' style='height:64px;display:block'>" % (S / 'assets' / 'img' / 'logo-line.svg').as_uri(), 'wordmark.png')
 
+# G logo variants from the app icon
+ico = (S / 'assets' / 'img' / 'app-icon.svg').read_text()
+cut = lambda t, a, b: t[:t.index(a)] + t[t.index(b, t.index(a)) + len(b):] if a in t else t
+bare = ico.replace('<rect x="0" y="0" width="200" height="200" fill="#050A18"/>', '')
+bare = cut(bare, '<g fill="#FFFFFF">', '</g>')
+bare = cut(bare, '<ellipse cx="100" cy="144"', '/>')
+bare = cut(bare, '<g mask="url(#gMI)">', '</g>\n</g>')
+bare = cut(bare, '<rect x="0" y="145" width="200" height="2"', '/>')
+variants = {'g-mark': bare, 'g-circle': ico.replace('rx="44"', 'rx="100"'), 'g-tile': ico}
+with tempfile.TemporaryDirectory() as d:
+    for name, svg in variants.items():
+        f = Path(d) / (name + '.svg')
+        f.write_text(svg)
+        shot("<img src='%s' style='width:120px;height:120px;display:block'>" % f.as_uri(), name + '.png', 400, 300)
+
 for p in sorted(OUT.iterdir()):
     im = Image.open(p)
     print(p.name, im.size, p.stat().st_size)
