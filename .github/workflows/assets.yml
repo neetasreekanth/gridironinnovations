@@ -1,0 +1,49 @@
+name: Fetch brand logos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/assets.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chubbies standard wordmark
+        run: |
+          pip install --quiet pillow numpy
+          python3 - <<'PY'
+          import io, urllib.request
+          import numpy as np
+          from PIL import Image
+          url = 'https://images.squarespace-cdn.com/content/v1/610adc0208bf7d1662d82cc3/1630082631611-SLSXTGPD894ZAQCI0USI/Chubbies_Logo_Horizontal_White.png'
+          req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+          im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read())).convert('RGBA')
+          w, h = im.size
+          print('source', w, h)
+          a = np.array(im).astype(np.float32)
+          x0 = int(w * 190 / 1024)
+          a = a[:, x0:]
+          white = (a[..., :3].min(axis=2) >= 200).astype(np.float32)
+          alpha = a[..., 3] * white
+          ys, xs = np.where(alpha > 8)
+          pad = 2
+          y1, y2 = max(ys.min() - pad, 0), min(ys.max() + pad + 1, alpha.shape[0])
+          x1, x2 = max(xs.min() - pad, 0), min(xs.max() + pad + 1, alpha.shape[1])
+          alpha = alpha[y1:y2, x1:x2]
+          out = np.zeros(alpha.shape + (4,), np.uint8)
+          out[..., :3] = 255
+          out[..., 3] = np.clip(alpha, 0, 255).astype(np.uint8)
+          img = Image.fromarray(out, 'RGBA')
+          img.save('site/assets/brands/chubbies.png', optimize=True)
+          print('saved', img.size)
+          PY
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F=site/assets/brands/chubbies.png
+          SHA=$(gh api "repos/${{ github.repository }}/contents/$F" --jq .sha)
+          gh api -X PUT "repos/${{ github.repository }}/contents/$F" -f message="Chubbies standard logo" -f content="$(base64 -w0 $F)" -f sha="$SHA" --jq .commit.sha
