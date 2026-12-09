@@ -182,9 +182,10 @@ a.show:hover,a.show:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 1p
 .sh .yt:hover .play,.sh .yt:focus-visible .play{background:#f00}
 .sh .ep{padding:12px 22px 22px;font:600 15px/1.35 var(--body);color:#fff;min-height:calc(2.7em + 34px)}
 .sh a.cap{transition:filter .2s}.sh a.cap:hover{filter:brightness(1.06)}.sh .ep[hidden]{display:block;visibility:hidden}
-.shows>.sh:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 11px)}.sh .info.note{flex:0;padding:16px 22px 0}
-@media(max-width:900px){.shows{grid-template-columns:1fr}.shows>.sh:last-child:nth-child(odd){width:auto}}
-@media(max-width:480px){.sh .ppl{gap:8px;padding:20px 14px 4px}.sh .ppl img{width:62px;height:62px}.sh .ppl i{font-size:11.5px}.sh .info,.sh .ep,.sh .go{padding-left:16px;padding-right:16px}.sh .lbl{margin-left:16px;margin-right:16px}.sh .vid{margin:0 16px}}
+.sh .info.note{flex:0;padding:16px 22px 0}
+.sh.wide{grid-column:1/-1}.sh.wide .info.note{align-items:center;text-align:center}.sh .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding:0 22px;margin-top:auto}.sh .vids .lbl{margin:0 0 10px}.sh .vids .vid{margin:0}.sh .vids .ep{padding:12px 0 22px}.sh .ppl.duo{grid-template-columns:repeat(2,minmax(0,160px));justify-content:center}.sh .ppl.solo{justify-items:center}.sh .ppl .nw{white-space:nowrap}@media(min-width:1200px){.sh .ppl b{white-space:nowrap;letter-spacing:.05em}}
+@media(max-width:900px){.shows{grid-template-columns:1fr}.sh .vids{grid-template-columns:1fr}.sh .vids .vb+.vb .lbl{padding-top:4px}}@media(max-width:480px){.sh .ppl:not(.solo):not(.duo){grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
+@media(max-width:480px){.sh .ppl{gap:8px;padding:20px 14px 4px}.sh .ppl img{width:62px;height:62px}.sh .ppl i{font-size:11.5px}.sh .info,.sh .ep,.sh .go{padding-left:16px;padding-right:16px}.sh .lbl{margin-left:16px;margin-right:16px}.sh .vid{margin:0 16px}.sh .vids{padding:0 16px}.sh .vids .vid{margin:0}.sh .vids .lbl{margin:0 0 10px}}
 /* scrolling grid layer */
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0}
 .hero,section,.rule,.closer,footer{position:relative;z-index:1}
@@ -348,7 +349,7 @@ footer small{display:block;width:100%;font:400 12px/1 var(--mono);letter-spacing
     <div class="shows">
       <article class="sh" data-feed="if" style="--c:#0A2A55;--t:#DDE5EF;--a:#FF4D4D">
         <a class="cap" href="https://www.youtube.com/@InsideFBShow" target="_blank" rel="noopener" aria-label="Inside Football on YouTube"><img src="assets/logos/if.webp" alt="Inside Football"></a>
-        <div class="ppl"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div><div class="p"><img src="assets/img/head-carter.webp" alt="" loading="lazy"><div><b>Cris Carter</b><i>Hall of Fame WR</i></div></div><div class="p"><img src="assets/img/head-lewis.webp" alt="" loading="lazy"><div><b>Marvin Lewis</b><i>Bengals HC and SB-winning DC with the Ravens</i></div></div><div class="p"><img src="assets/img/head-keim.webp" alt="" loading="lazy"><div><b>Steve Keim</b><i>Former Cardinals GM</i></div></div></div>
+        <div class="ppl"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div><div class="p"><img src="assets/img/head-carter.webp" alt="" loading="lazy"><div><b>Cris Carter</b><i>Hall of Fame WR</i></div></div><div class="p"><img src="assets/img/head-lewis.webp" alt="" loading="lazy"><div><b>Marvin Lewis</b><i>Bengals HC and <span class="nw">SB-winning</span> DC with the Ravens</i></div></div><div class="p"><img src="assets/img/head-keim.webp" alt="" loading="lazy"><div><b>Steve Keim</b><i>Former Cardinals GM</i></div></div></div>
         <p class="lbl">Latest episode</p>
         <div class="vid"><a class="yt" href="https://www.youtube.com/@InsideFBShow" target="_blank" rel="noopener" aria-label="Play the latest Inside Football episode"><img src="assets/img/thumb-if.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
         <p class="ep" hidden></p>
@@ -360,19 +361,28 @@ footer small{display:block;width:100%;font:400 12px/1 var(--mono);letter-spacing
         <div class="vid"><a class="yt" href="https://www.youtube.com/@TheOGFootballShow" target="_blank" rel="noopener" aria-label="Play the latest The OG Football Show episode"><img src="assets/img/thumb-og.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
         <p class="ep" hidden></p>
       </article>
+      <article class="sh wide" style="--c:#1F3D2B;--t:#F2E8D5;--a:#AA714B">
+        <a class="cap" href="https://www.youtube.com/channel/UCjx2WMa005Avcttt9Uam-3Q" target="_blank" rel="noopener" aria-label="Inside The Leather on YouTube"><img src="assets/logos/itl.svg" alt="Inside The Leather"></a>
+        <div class="ppl duo"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div><div class="p"><img src="assets/img/head-ray.webp" alt="" loading="lazy"><div><b>Justin Ray</b><i>2027 U.S. Ryder Cup analytics</i></div></div></div>
+        <div class="info note"><span class="role">Golf videos + on-course content</span></div>
+        <div class="vids">
+          <div class="vb" data-feed="golf">
+            <p class="lbl">Latest episode</p>
+            <div class="vid"><a class="yt" href="https://www.youtube.com/channel/UCjx2WMa005Avcttt9Uam-3Q" target="_blank" rel="noopener" aria-label="Play the latest Inside The Leather episode"><img src="assets/img/thumb-golf.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
+            <p class="ep" hidden></p>
+          </div>
+          <div class="vb" data-pin="USlcQyltj2g">
+            <p class="lbl">In Play with Trey</p>
+            <div class="vid"><a class="yt" href="https://www.youtube.com/watch?v=USlcQyltj2g" data-id="USlcQyltj2g" target="_blank" rel="noopener" aria-label="Play: NFL Hall of Famers 3v3 Scramble (Funniest Match Ever)"><img src="https://i.ytimg.com/vi/USlcQyltj2g/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
+            <p class="ep">NFL Hall of Famers 3v3 Scramble (Funniest Match Ever)</p>
+          </div>
+        </div>
+      </article>
       <article class="sh" data-feed="tws" style="--c:#0E4C5D;--t:#DFF0F2;--a:#F0A08E">
         <a class="cap" href="https://www.youtube.com/@thewingonetwork" target="_blank" rel="noopener" aria-label="The Trey Wingo Show on YouTube"><img src="assets/logos/tws.webp" alt="The Trey Wingo Show"></a>
         <div class="ppl solo"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Two decades anchoring at ESPN</i></div></div></div>
         <p class="lbl">Latest episode</p>
         <div class="vid"><a class="yt" href="https://www.youtube.com/@thewingonetwork" target="_blank" rel="noopener" aria-label="Play the latest The Trey Wingo Show episode"><img src="assets/img/thumb-tws.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
-        <p class="ep" hidden></p>
-      </article>
-      <article class="sh" data-feed="golf" style="--c:#1F3D2B;--t:#F2E8D5;--a:#AA714B">
-        <a class="cap" href="https://www.youtube.com/channel/UCjx2WMa005Avcttt9Uam-3Q" target="_blank" rel="noopener" aria-label="Inside The Leather on YouTube"><img src="assets/logos/itl.svg" alt="Inside The Leather"></a>
-        <div class="ppl"><div class="p"><img src="assets/img/head-wingo.webp" alt="" loading="lazy"><div><b>Trey Wingo</b><i>Host</i></div></div><div class="p"><img src="assets/img/head-ray.webp" alt="" loading="lazy"><div><b>Justin Ray</b><i>2027 U.S. Ryder Cup analytics</i></div></div></div>
-        <div class="info note"><span class="role">Golf videos + on-course content</span></div>
-        <p class="lbl">Latest episode</p>
-        <div class="vid"><a class="yt" href="https://www.youtube.com/channel/UCjx2WMa005Avcttt9Uam-3Q" target="_blank" rel="noopener" aria-label="Play the latest Inside The Leather episode"><img src="assets/img/thumb-golf.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>
         <p class="ep" hidden></p>
       </article>
       <article class="sh" data-feed="sfh" style="--c:#161616;--t:#F6E4E4;--a:#FF5A5C">
@@ -394,7 +404,7 @@ footer small{display:block;width:100%;font:400 12px/1 var(--mono);letter-spacing
     <div class="pgrid">
       <div class="pcard"><div class="pl"><img src="assets/img/partner-excel.png" alt="Excel Sports Management"></div><div>
         <h3>Excel Sports</h3><p class="pk">Commercial &amp; distribution</p>
-        <p>Exclusive rights through 2028 to commercialize the network and manage distribution. In market now with brands and distribution partners across the full slate.</p>
+        <p>Exclusive rights to commercialize the network and manage distribution. In market now with brands and distribution partners across the full slate.</p>
       </div></div>
       <div class="pcard"><div class="pl"><img src="assets/img/partner-bluewire.png" alt="Blue Wire"></div><div>
         <h3>Blue Wire</h3><p class="pk">Audio distribution</p>
@@ -413,7 +423,7 @@ footer small{display:block;width:100%;font:400 12px/1 var(--mono);letter-spacing
         <img src="assets/brands/johnnie-o.png" alt="johnnie-O" style="--k:1.9">
         <img src="assets/brands/mars-men.png" alt="Mars Men" style="--k:.6">
         <img src="assets/brands/bettinardi.png" alt="Bettinardi" style="--k:.95">
-        <img src="assets/brands/chubbies.png" alt="Chubbies" style="--k:1.3">
+        <img src="assets/brands/chubbies.png?v=2" alt="Chubbies" style="--k:1.1">
         <img src="assets/brands/cozy-earth.png" alt="Cozy Earth" style="--k:1.45">
         <img src="assets/brands/tushy.png" alt="Tushy" style="--k:.8">
         <img src="assets/brands/quince.png" alt="Quince" style="--k:1.2">
@@ -946,7 +956,8 @@ window.GM_DATA={"word": "M62.7 -5.25Q62.7 -4.12 62.3 -3.16Q61.9 -2.2 61.2 -1.5Q6
   // latest episode per show: thumbnail + title from latest.json, plays in place on click
   fetch('latest.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
     if (!d) return;
-    document.querySelectorAll('.sh[data-feed]').forEach(card => {
+    document.querySelectorAll('.shows [data-pin]').forEach(b => { const id = b.dataset.pin, img = b.querySelector('.yt img'), t = new Image(); t.onload = () => { if (t.naturalWidth > 200) img.src = t.src; }; t.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg'; });
+    document.querySelectorAll('.shows [data-feed]').forEach(card => {
       const v = d[card.dataset.feed]; if (!v || !v.id) return;
       const a = card.querySelector('.yt'), img = a.querySelector('img');
       const hi = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg', lo = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
@@ -1044,4 +1055,4 @@ window.GM_DATA={"word": "M62.7 -5.25Q62.7 -4.12 62.3 -3.16Q61.9 -2.2 61.2 -1.5Q6
 }
 </script>
 </body>
-</html>
+   </html>
