@@ -50,7 +50,7 @@ for name, c1, c2 in [('lockup-light', '#FFFFFF', '#19E3FF'), ('lockup-dark', '#0
 shot("<img src='%s' style='height:64px;display:block'>" % (S / 'assets' / 'img' / 'logo-line.svg').as_uri(), 'wordmark.png')
 
 # Inside The Leather replaces Trey Wingo Golf; the files keep the golf names so signatures already in use pick it up
-for src, dst in [('itl.svg', 'golf.png'), ('itl-white.svg', 'w-golf.png')]:
+for src, dst in [('itl.svg', 'golf.png'), ('itl-white.svg', 'w-golf.png'), ('twn-h.svg', 'twn.png'), ('twn-h-white.svg', 'w-twn.png')]:
     shot("<img src='%s' style='height:84px;display:block'>" % (S / 'assets' / 'logos' / src).as_uri(), dst)
     save(fit(Image.open(OUT / dst).convert('RGBA'), 84), dst)
 
